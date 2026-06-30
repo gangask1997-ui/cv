@@ -1,0 +1,729 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CV – Ganga S. Kumar</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg:       #0f1117;
+      --surface:  #1a1d27;
+      --surface2: #222636;
+      --accent:   #6c8eff;
+      --accent2:  #a78bfa;
+      --text:     #e2e8f0;
+      --muted:    #8892a4;
+      --border:   #2d3348;
+      --card-r:   14px;
+      --tr:       .3s ease;
+    }
+    [data-theme="light"] {
+      --bg:       #f0f4ff;
+      --surface:  #ffffff;
+      --surface2: #e8edf8;
+      --accent:   #3b5bdb;
+      --accent2:  #7c3aed;
+      --text:     #1e293b;
+      --muted:    #64748b;
+      --border:   #cbd5e1;
+    }
+
+    html { scroll-behavior: smooth; }
+    body {
+      background: var(--bg); color: var(--text);
+      font-family: 'Segoe UI', system-ui, sans-serif;
+      font-size: 15px; line-height: 1.65;
+      transition: background var(--tr), color var(--tr);
+      overflow-x: hidden;
+    }
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: var(--bg); }
+    ::-webkit-scrollbar-thumb { background: var(--accent); border-radius: 3px; }
+
+    #particles { position: fixed; inset: 0; z-index: 0; pointer-events: none; }
+
+    /* NAV */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 2rem; height: 58px;
+      background: rgba(15,17,23,.75); backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+      transition: background var(--tr);
+    }
+    [data-theme="light"] nav { background: rgba(240,244,255,.85); }
+    .nav-logo {
+      font-weight: 800; font-size: 1rem;
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    }
+    .nav-links { display: flex; gap: 1.5rem; list-style: none; }
+    .nav-links a { color: var(--muted); text-decoration: none; font-size: .82rem; letter-spacing: .04em; transition: color var(--tr); }
+    .nav-links a:hover { color: var(--accent); }
+    .nav-right { display: flex; gap: .7rem; align-items: center; }
+    #theme-btn {
+      background: var(--surface2); border: 1px solid var(--border);
+      color: var(--text); border-radius: 50%; width: 34px; height: 34px;
+      cursor: pointer; font-size: 1rem; display: flex; align-items: center; justify-content: center;
+      transition: background var(--tr), transform .2s;
+    }
+    #theme-btn:hover { transform: rotate(20deg); }
+    .btn-pdf {
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      color: #fff; border: none; border-radius: 8px;
+      padding: .38rem .9rem; font-size: .8rem; font-weight: 600;
+      cursor: pointer; text-decoration: none; transition: opacity .2s, transform .2s;
+    }
+    .btn-pdf:hover { opacity: .85; transform: translateY(-1px); }
+
+    /* LAYOUT */
+    main { position: relative; z-index: 1; }
+    .section { padding: 5rem 0; }
+    .container { max-width: 920px; margin: 0 auto; padding: 0 1.5rem; }
+
+    /* HERO */
+    #hero {
+      min-height: 100vh; display: flex; align-items: center;
+      justify-content: center; text-align: center; padding: 0;
+    }
+    .avatar {
+      width: 110px; height: 110px; border-radius: 50%;
+      margin: 0 auto 1.5rem; overflow: hidden;
+      border: 3px solid transparent;
+      background: linear-gradient(var(--bg), var(--bg)) padding-box,
+                  linear-gradient(135deg, var(--accent), var(--accent2)) border-box;
+      animation: pulse-ring 3s ease infinite;
+    }
+    .avatar img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    @keyframes pulse-ring {
+      0%,100% { box-shadow: 0 0 30px rgba(108,142,255,.3); }
+      50%      { box-shadow: 0 0 55px rgba(167,139,250,.5); }
+    }
+    .hero-name {
+      font-size: clamp(2rem, 5vw, 3.2rem); font-weight: 800; letter-spacing: -.02em;
+      background: linear-gradient(135deg, var(--text) 30%, var(--accent));
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    }
+    .hero-title { color: var(--accent); font-size: 1rem; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; margin: .5rem 0; }
+    .hero-sub { color: var(--muted); max-width: 560px; margin: .8rem auto 1.8rem; }
+    .hero-tags { display: flex; flex-wrap: wrap; justify-content: center; gap: .5rem; margin-bottom: 2rem; }
+    .tag { background: var(--surface2); border: 1px solid var(--border); border-radius: 99px; padding: .25rem .75rem; font-size: .78rem; color: var(--muted); }
+    .hero-btns { display: flex; gap: .8rem; justify-content: center; flex-wrap: wrap; }
+    .btn-primary {
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      color: #fff; padding: .65rem 1.5rem; border-radius: 10px;
+      text-decoration: none; font-weight: 600; font-size: .9rem;
+      transition: opacity .2s, transform .2s;
+    }
+    .btn-primary:hover { opacity: .85; transform: translateY(-2px); }
+    .btn-outline {
+      background: transparent; color: var(--text); border: 1px solid var(--border);
+      padding: .65rem 1.5rem; border-radius: 10px; text-decoration: none;
+      font-weight: 600; font-size: .9rem; transition: border-color var(--tr), transform .2s;
+    }
+    .btn-outline:hover { border-color: var(--accent); transform: translateY(-2px); }
+
+    /* SECTION HEADER */
+    .section-label { font-size: .75rem; font-weight: 700; letter-spacing: .18em; text-transform: uppercase; color: var(--accent); margin-bottom: .4rem; }
+    .section-title { font-size: clamp(1.4rem, 3vw, 2rem); font-weight: 800; margin-bottom: 2.5rem; }
+
+    /* CARD */
+    .card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: var(--card-r); padding: 1.5rem;
+      transition: transform var(--tr), box-shadow var(--tr), border-color var(--tr);
+    }
+    .card:hover { transform: translateY(-4px); box-shadow: 0 12px 40px rgba(0,0,0,.25); border-color: var(--accent); }
+
+    /* ABOUT */
+    .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.2rem; }
+    @media (max-width: 600px) { .about-grid { grid-template-columns: 1fr; } }
+    .about-card { display: flex; align-items: flex-start; gap: 1rem; }
+    .about-icon { font-size: 1.4rem; min-width: 42px; height: 42px; background: var(--surface2); border-radius: 10px; display: flex; align-items: center; justify-content: center; }
+    .about-card h4 { font-size: .85rem; font-weight: 700; margin-bottom: .2rem; }
+    .about-card p  { font-size: .82rem; color: var(--muted); }
+
+    /* SKILLS */
+    .skills-tabs { display: flex; gap: .5rem; margin-bottom: 1.5rem; flex-wrap: wrap; }
+    .skill-tab {
+      background: var(--surface2); border: 1px solid var(--border);
+      color: var(--muted); border-radius: 8px; padding: .35rem .85rem;
+      font-size: .8rem; font-weight: 600; cursor: pointer; transition: all var(--tr);
+    }
+    .skill-tab.active, .skill-tab:hover { background: var(--accent); color: #fff; border-color: var(--accent); }
+    .skill-panel { display: none; }
+    .skill-panel.active { display: block; }
+    .skill-item { margin-bottom: 1rem; }
+    .skill-header { display: flex; justify-content: space-between; margin-bottom: .35rem; font-size: .85rem; }
+    .skill-bar { height: 7px; background: var(--surface2); border-radius: 99px; overflow: hidden; }
+    .skill-fill { height: 100%; background: linear-gradient(90deg, var(--accent), var(--accent2)); border-radius: 99px; width: 0; transition: width 1.2s cubic-bezier(.4,0,.2,1); }
+
+    .skills-chips { display: flex; flex-wrap: wrap; gap: .5rem; }
+    .chip { background: var(--surface2); border: 1px solid var(--border); border-radius: 8px; padding: .4rem .85rem; font-size: .8rem; color: var(--muted); transition: all var(--tr); }
+    .chip:hover { border-color: var(--accent); color: var(--accent); }
+
+    /* STATS */
+    .stats { display: flex; gap: 1rem; flex-wrap: wrap; margin-bottom: 2.5rem; }
+    .stat { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: .8rem 1.2rem; text-align: center; min-width: 100px; }
+    .stat-number { font-size: 1.6rem; font-weight: 800; background: linear-gradient(135deg, var(--accent), var(--accent2)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+    .stat-label { font-size: .72rem; color: var(--muted); }
+
+    /* TIMELINE */
+    .timeline { position: relative; padding-left: 2rem; }
+    .timeline::before { content: ''; position: absolute; left: .45rem; top: 0; bottom: 0; width: 2px; background: var(--border); }
+    .tl-item { position: relative; margin-bottom: 2rem; opacity: 0; transform: translateX(-20px); transition: opacity .6s ease, transform .6s ease; }
+    .tl-item.visible { opacity: 1; transform: translateX(0); }
+    .tl-dot { position: absolute; left: -1.55rem; top: .4rem; width: 14px; height: 14px; border-radius: 50%; background: var(--accent); border: 2px solid var(--bg); box-shadow: 0 0 0 3px rgba(108,142,255,.25); }
+    .tl-date { font-size: .75rem; color: var(--accent); font-weight: 700; margin-bottom: .2rem; letter-spacing: .05em; }
+    .tl-role { font-weight: 700; font-size: 1rem; }
+    .tl-org  { color: var(--muted); font-size: .85rem; margin-bottom: .5rem; }
+    .tl-desc { color: var(--muted); font-size: .87rem; }
+    .tl-desc li { margin-bottom: .3rem; list-style: disc; margin-left: 1rem; }
+
+    /* PUBLICATIONS */
+    .pub-card { margin-bottom: 1.2rem; }
+    .pub-title { font-weight: 700; font-size: .95rem; margin-bottom: .3rem; }
+    .pub-meta  { font-size: .8rem; color: var(--muted); margin-bottom: .5rem; }
+    .pub-tags  { display: flex; gap: .4rem; flex-wrap: wrap; }
+    .pub-tag { background: rgba(108,142,255,.12); color: var(--accent); border-radius: 5px; padding: .15rem .5rem; font-size: .73rem; font-weight: 600; }
+    .pub-badge { display: inline-block; background: rgba(167,139,250,.15); color: var(--accent2); border-radius: 5px; padding: .1rem .45rem; font-size: .7rem; font-weight: 700; margin-left: .5rem; vertical-align: middle; }
+
+    /* AWARDS */
+    .award-item { display: flex; gap: 1rem; align-items: flex-start; margin-bottom: 1rem; }
+    .award-icon { font-size: 1.3rem; min-width: 36px; }
+    .award-title { font-weight: 700; font-size: .9rem; }
+    .award-desc  { font-size: .82rem; color: var(--muted); }
+
+    /* CONFERENCES */
+    .conf-item { border-left: 3px solid var(--accent); padding-left: 1rem; margin-bottom: 1.2rem; }
+    .conf-title { font-size: .88rem; font-weight: 600; margin-bottom: .2rem; }
+    .conf-meta  { font-size: .78rem; color: var(--muted); }
+
+    /* REFERENCES */
+    .ref-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.2rem; }
+    @media (max-width: 600px) { .ref-grid { grid-template-columns: 1fr; } }
+    .ref-card { display: flex; gap: 1rem; align-items: flex-start; }
+    .ref-avatar { width: 44px; height: 44px; border-radius: 50%; background: linear-gradient(135deg, var(--accent), var(--accent2)); display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: .95rem; color: #fff; min-width: 44px; }
+    .ref-card h4 { font-size: .9rem; font-weight: 700; }
+    .ref-card p  { font-size: .78rem; color: var(--muted); }
+    .ref-card a  { font-size: .78rem; color: var(--accent); text-decoration: none; }
+
+    /* CONTACT */
+    .contact-grid { display: grid; grid-template-columns: repeat(auto-fit,minmax(200px,1fr)); gap: 1rem; }
+    .contact-card { display: flex; align-items: center; gap: .9rem; text-decoration: none; color: var(--text); }
+    .contact-icon { width: 42px; height: 42px; border-radius: 10px; background: linear-gradient(135deg, var(--accent), var(--accent2)); display: flex; align-items: center; justify-content: center; font-size: 1.1rem; min-width: 42px; }
+    .contact-card h4 { font-size: .8rem; color: var(--muted); }
+    .contact-card p  { font-size: .88rem; font-weight: 600; }
+
+    footer { border-top: 1px solid var(--border); padding: 1.5rem; text-align: center; color: var(--muted); font-size: .78rem; }
+
+    /* REVEAL */
+    .reveal { opacity: 0; transform: translateY(30px); transition: opacity .7s ease, transform .7s ease; }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+
+    #progress-bar { position: fixed; top: 0; left: 0; height: 2px; z-index: 200; background: linear-gradient(90deg, var(--accent), var(--accent2)); transition: width .1s linear; }
+
+    @media (max-width: 700px) { .nav-links { display: none; } }
+  </style>
+</head>
+<body>
+  <div id="progress-bar"></div>
+  <canvas id="particles"></canvas>
+
+  <nav>
+    <span class="nav-logo">GSK</span>
+    <ul class="nav-links">
+      <li><a href="#about">About</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#publications">Publications</a></li>
+      <li><a href="#awards">Awards</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <div class="nav-right">
+      <button id="theme-btn" title="Toggle theme">🌙</button>
+      <a class="btn-pdf" href="#" onclick="window.print();return false;">⬇ PDF</a>
+    </div>
+  </nav>
+
+  <main>
+    <!-- HERO -->
+    <section id="hero">
+      <div class="container" style="position:relative;z-index:1;text-align:center;">
+        <div class="avatar"><img src="https://scholar.googleusercontent.com/citations?view_op=view_photo&user=YZfkVoUAAAAJ&citpid=4" alt="Ganga S. Kumar" /></div>
+        <h1 class="hero-name">Ganga S. Kumar</h1>
+        <p class="hero-title">Doctoral Researcher · Ferroelectrics & Multiferroics</p>
+        <p class="hero-sub">
+          Investigating the origin and manipulation of transient negative capacitance
+          and its correlation with nanoscale properties in multiferroic thin films at
+          CSIR-CGCRI, Kolkata.
+        </p>
+        <div class="hero-tags">
+          <span class="tag">Negative Capacitance</span>
+          <span class="tag">Ferroelectric Thin Films</span>
+          <span class="tag">PFM / SPM</span>
+          <span class="tag">XPS · TEM · FESEM</span>
+          <span class="tag">Multiferroics</span>
+          <span class="tag">DST INSPIRE Fellow</span>
+        </div>
+        <div class="hero-btns">
+          <a class="btn-primary" href="#contact">Get in Touch</a>
+          <a class="btn-outline" href="#publications">View Publications</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section id="about" class="section">
+      <div class="container">
+        <div class="reveal">
+          <p class="section-label">01 / About</p>
+          <h2 class="section-title">Who I Am</h2>
+          <p style="color:var(--muted);max-width:680px;margin-bottom:2rem;">
+            Doctoral researcher with hands-on experience in electrical pulse-driven
+            characterisation of ferroelectric and multiferroic heterostructure thin films,
+            and quantitative analysis of SPM images for nanoscale domain structure studies.
+            Recipient of the DST INSPIRE Senior Research Fellowship.
+          </p>
+          <div class="about-grid">
+            <div class="card about-card">
+              <div class="about-icon">🏛️</div>
+              <div>
+                <h4>Institution</h4>
+                <p>CSIR-CGCRI (Jadavpur University), Kolkata, India</p>
+              </div>
+            </div>
+            <div class="card about-card">
+              <div class="about-icon">📍</div>
+              <div>
+                <h4>Location</h4>
+                <p>Kolkata, India · Originally from Kerala, India</p>
+              </div>
+            </div>
+            <div class="card about-card">
+              <div class="about-icon">🎓</div>
+              <div>
+                <h4>Current Degree</h4>
+                <p>PhD in Physics (2021 – Present)</p>
+              </div>
+            </div>
+            <div class="card about-card">
+              <div class="about-icon">📞</div>
+              <div>
+                <h4>Contact</h4>
+                <p>+91 8921732627 · gangask11@yahoo.com</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SKILLS -->
+    <section id="skills" class="section" style="background:var(--surface);">
+      <div class="container">
+        <div class="reveal">
+          <p class="section-label">02 / Skills</p>
+          <h2 class="section-title">Technical Expertise</h2>
+          <div class="stats">
+            <div class="stat"><div class="stat-number" data-target="4">0</div><div class="stat-label">Years Research</div></div>
+            <div class="stat"><div class="stat-number" data-target="4">0</div><div class="stat-label">Publications</div></div>
+            <div class="stat"><div class="stat-number" data-target="3">0</div><div class="stat-label">Conferences</div></div>
+            <div class="stat"><div class="stat-number" data-target="2">0</div><div class="stat-label">Fellowships</div></div>
+          </div>
+          <div class="skills-tabs">
+            <button class="skill-tab active" data-panel="instruments">Instruments</button>
+            <button class="skill-tab" data-panel="software">Software</button>
+            <button class="skill-tab" data-panel="characterization">Characterization</button>
+          </div>
+
+          <div class="skill-panel active" id="panel-instruments">
+            <div class="skill-item"><div class="skill-header"><span>Scanning Probe Microscopy (SPM / AFM / PFM)</span><span>90%</span></div><div class="skill-bar"><div class="skill-fill" data-width="90"></div></div></div>
+            <div class="skill-item"><div class="skill-header"><span>Ferroelectric Loop Tracer</span><span>92%</span></div><div class="skill-bar"><div class="skill-fill" data-width="92"></div></div></div>
+            <div class="skill-item"><div class="skill-header"><span>High-Frequency Impedance Analyzer</span><span>85%</span></div><div class="skill-bar"><div class="skill-fill" data-width="85"></div></div></div>
+            <div class="skill-item"><div class="skill-header"><span>LT-Magnetocapacitance / I–V Measurements</span><span>80%</span></div><div class="skill-bar"><div class="skill-fill" data-width="80"></div></div></div>
+            <div class="skill-item"><div class="skill-header"><span>Spin Coating · Probe Stations</span><span>88%</span></div><div class="skill-bar"><div class="skill-fill" data-width="88"></div></div></div>
+          </div>
+
+          <div class="skill-panel" id="panel-software">
+            <div class="skills-chips">
+              <span class="chip">Gwyddion</span>
+              <span class="chip">WSxM</span>
+              <span class="chip">XPSPEAK41</span>
+              <span class="chip">CasaXPS</span>
+              <span class="chip">LaTeX</span>
+              <span class="chip">Origin</span>
+              <span class="chip">MATLAB</span>
+              <span class="chip">IgorPro</span>
+              <span class="chip">LabVIEW</span>
+            </div>
+          </div>
+
+          <div class="skill-panel" id="panel-characterization">
+            <div class="skill-item"><div class="skill-header"><span>XPS (X-ray Photoelectron Spectroscopy)</span><span>85%</span></div><div class="skill-bar"><div class="skill-fill" data-width="85"></div></div></div>
+            <div class="skill-item"><div class="skill-header"><span>PFM (Piezoresponse Force Microscopy)</span><span>88%</span></div><div class="skill-bar"><div class="skill-fill" data-width="88"></div></div></div>
+            <div class="skill-item"><div class="skill-header"><span>FESEM / TEM</span><span>75%</span></div><div class="skill-bar"><div class="skill-fill" data-width="75"></div></div></div>
+            <div class="skill-item"><div class="skill-header"><span>Raman Spectroscopy</span><span>80%</span></div><div class="skill-bar"><div class="skill-fill" data-width="80"></div></div></div>
+            <div class="skill-item"><div class="skill-header"><span>AFM / MFM</span><span>82%</span></div><div class="skill-bar"><div class="skill-fill" data-width="82"></div></div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- EXPERIENCE / EDUCATION -->
+    <section id="experience" class="section">
+      <div class="container">
+        <div class="reveal">
+          <p class="section-label">03 / Journey</p>
+          <h2 class="section-title">Education & Research</h2>
+          <div class="timeline">
+
+            <div class="tl-item">
+              <div class="tl-dot"></div>
+              <div class="tl-date">2021 – PRESENT</div>
+              <div class="tl-role">PhD in Physics</div>
+              <div class="tl-org">CSIR-CGCRI (Jadavpur University) · Kolkata, India</div>
+              <div class="tl-desc">
+                <p style="margin-bottom:.5rem;font-style:italic;">Thesis: Investigation of negative capacitance in multiferroic heterostructure for ultra-low power device applications</p>
+                <ul>
+                  <li>Designed and executed electrical pulse-driven experiments to characterise transient negative capacitance in ferroelectric capacitors; demonstrated enhancement via systematic tuning of applied bias voltage parameters.</li>
+                  <li>Probed the origin of bias-voltage-dependent transient NC using XPS, PFM, FESEM, TEM, and Raman spectroscopy.</li>
+                  <li>Designed and demonstrated magnetic-field-induced enhancement of transient NC in multiferroic heterostructure; probed origin via combined electrical and magneto-dielectric measurements.</li>
+                  <li>Probed low-temperature magneto-dielectric properties of oxide perovskite thin films.</li>
+                  <li>Performed independent quantitative analysis of AFM/PFM images.</li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="tl-item">
+              <div class="tl-dot"></div>
+              <div class="tl-date">2019 · INTERNSHIP</div>
+              <div class="tl-role">INSPIRE Summer Internship</div>
+              <div class="tl-org">CSIR-NIIST, India</div>
+              <div class="tl-desc">
+                <ul><li>Dielectric studies of Lanthanum titanate–Iron oxide self-curing ceramic pigment.</li></ul>
+              </div>
+            </div>
+
+            <div class="tl-item">
+              <div class="tl-dot"></div>
+              <div class="tl-date">2018 – 2020</div>
+              <div class="tl-role">MSc in Physics</div>
+              <div class="tl-org">Mangalore University · Karnataka, India</div>
+              <div class="tl-desc">
+                <ul>
+                  <li>Project: Synthesis and characterisation of Graphene oxide and intercalated graphite compound.</li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="tl-item">
+              <div class="tl-dot"></div>
+              <div class="tl-date">2018 · INTERNSHIP</div>
+              <div class="tl-role">INSPIRE Summer Internship</div>
+              <div class="tl-org">CSIR-NIIST, India</div>
+              <div class="tl-desc">
+                <ul><li>Dielectric studies of Kaolin reinforced epoxy composites.</li></ul>
+              </div>
+            </div>
+
+            <div class="tl-item">
+              <div class="tl-dot"></div>
+              <div class="tl-date">2015 – 2018</div>
+              <div class="tl-role">BSc in Physics</div>
+              <div class="tl-org">Kuriakose Elias College, M G University · Kerala, India</div>
+              <div class="tl-desc">
+                <ul><li>Graduated with 3rd rank in B.Sc. Physics, Mahatma Gandhi University, Kerala.</li></ul>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PUBLICATIONS -->
+    <section id="publications" class="section" style="background:var(--surface);">
+      <div class="container">
+        <div class="reveal">
+          <p class="section-label">04 / Publications</p>
+          <h2 class="section-title">Research Output</h2>
+
+          <p style="font-weight:700;margin-bottom:1rem;font-size:.85rem;text-transform:uppercase;letter-spacing:.08em;">First Author</p>
+
+          <div class="card pub-card">
+            <div class="pub-title">
+              Enhanced negative capacitance in La-doped Pb(Zr<sub>0.4</sub>Ti<sub>0.6</sub>)O<sub>3</sub> ferroelectric capacitor from tuning of bias voltage pulse
+              <span class="pub-badge">Published</span>
+            </div>
+            <div class="pub-meta">Kumar, G. S., Goswami, S., Chatterjee, S., Hasina, D., Verma, M., Mukherjee, D., Ghosh, C. K., Bhattacharya, D. · <em>Journal of Applied Physics</em> 139(3), 034102 (2026)</div>
+            <div class="pub-tags">
+              <span class="pub-tag">Negative Capacitance</span>
+              <span class="pub-tag">Ferroelectric</span>
+              <span class="pub-tag">PZT</span>
+              <span class="pub-tag">Bias Voltage</span>
+            </div>
+          </div>
+
+          <div class="card pub-card">
+            <div class="pub-title">
+              Origin of bias-voltage-dependent transient negative capacitance in PZT ferroelectric capacitor with labyrinthine domains
+              <span class="pub-badge">In Preparation</span>
+            </div>
+            <div class="pub-meta">Kumar, G. S., Yadav, K., Majhi, P., Goswami, S., Verma, M., Ghosh, C. K., Roy, S. B., Mukherjee, D., Bhattacharya, D.</div>
+            <div class="pub-tags">
+              <span class="pub-tag">Domain Structure</span>
+              <span class="pub-tag">Transient NC</span>
+              <span class="pub-tag">PFM</span>
+            </div>
+          </div>
+
+          <div class="card pub-card">
+            <div class="pub-title">
+              Magneto-negative capacitance in PZT based ferroelectric capacitor
+              <span class="pub-badge">In Preparation</span>
+            </div>
+            <div class="pub-meta">Kumar, G. S., Goswami, S., Verma, M., Bhattacharya, D.</div>
+            <div class="pub-tags">
+              <span class="pub-tag">Magnetoelectric</span>
+              <span class="pub-tag">Multiferroic</span>
+              <span class="pub-tag">PZT</span>
+            </div>
+          </div>
+
+          <p style="font-weight:700;margin:2rem 0 1rem;font-size:.85rem;text-transform:uppercase;letter-spacing:.08em;">Co-authored</p>
+
+          <div class="card pub-card">
+            <div class="pub-title">Particle shape and size dependence of surface multiferroicity in nanoscale Y<sub>2</sub>NiMnO<sub>6</sub></div>
+            <div class="pub-meta">De, K., Choudhury, S., Chatterjee, K., <strong>Kumar, G. S.</strong>, Majhi, P., Pal, P., Basu, J., Bhattacharya, D. · <em>Journal of Alloys and Compounds</em> 1040, 183212 (2025)</div>
+            <div class="pub-tags"><span class="pub-tag">Multiferroic</span><span class="pub-tag">Nanoscale</span></div>
+          </div>
+
+          <div class="card pub-card">
+            <div class="pub-title">Multiple ferroelectric resonance in 2D organic–inorganic halide perovskite</div>
+            <div class="pub-meta">Mitra, S., Majhi, P., <strong>Kumar, G. S.</strong>, Datta, S., Ghosh, B., Bera, A., Chowdhury, A., Bhattacharya, D., Ghosh, B. · <em>ACS Applied Electronic Materials</em> 7(12), 5485–5494 (2025)</div>
+            <div class="pub-tags"><span class="pub-tag">Halide Perovskite</span><span class="pub-tag">2D Materials</span></div>
+          </div>
+
+          <div class="card pub-card">
+            <div class="pub-title">Interfacial strain induced giant magnetoresistance and magnetodielectric effects in multiferroic BCZT/LSMO thin film heterostructures</div>
+            <div class="pub-meta">Chatterjee, S., Yadav, K., Mondal, N., <strong>Kumar, G. S.</strong>, Bhattacharya, D., Mukherjee, D. · <em>Journal of Applied Physics</em> 135(18), 184101 (2024)</div>
+            <div class="pub-tags"><span class="pub-tag">Magnetoresistance</span><span class="pub-tag">Heterostructures</span><span class="pub-tag">Multiferroic</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- AWARDS -->
+    <section id="awards" class="section">
+      <div class="container">
+        <div class="reveal">
+          <p class="section-label">05 / Awards</p>
+          <h2 class="section-title">Awards & Fellowships</h2>
+
+          <div class="award-item card" style="margin-bottom:1rem;">
+            <div class="award-icon">🥇</div>
+            <div>
+              <div class="award-title">Senior Research Fellowship — DST INSPIRE (2023–2026)</div>
+              <div class="award-desc">Extension of research fellowship for three more years for completion of doctoral research work.</div>
+            </div>
+          </div>
+
+          <div class="award-item card" style="margin-bottom:1rem;">
+            <div class="award-icon">🏅</div>
+            <div>
+              <div class="award-title">Junior Research Fellowship — DST INSPIRE (2021–2023)</div>
+              <div class="award-desc">Competitive fellowship awarded to 1,000 doctoral students annually by the Department of Science & Technology, India.</div>
+            </div>
+          </div>
+
+          <div class="award-item card" style="margin-bottom:1rem;">
+            <div class="award-icon">🎖️</div>
+            <div>
+              <div class="award-title">3rd Rank — B.Sc. Physics</div>
+              <div class="award-desc">Mahatma Gandhi University, Kerala, India.</div>
+            </div>
+          </div>
+
+          <div class="award-item card">
+            <div class="award-icon">📚</div>
+            <div>
+              <div class="award-title">DST INSPIRE Scholarship for Higher Education (SHE) (2015–2020)</div>
+              <div class="award-desc">One among 10,000 students selected nationally by the Department of Science & Technology, India.</div>
+            </div>
+          </div>
+
+          <h3 style="margin-top:2.5rem;margin-bottom:1.2rem;font-size:1.1rem;">Conference Presentations</h3>
+          <div class="conf-item">
+            <div class="conf-title">Dependence of Transient Negative Capacitance on Domain Switching Kinetics in La-doped Pb(Zr<sub>0.4</sub>Ti<sub>0.6</sub>)O<sub>3</sub> Ferroelectric Capacitor</div>
+            <div class="conf-meta">Poster · ETAM Conference (2025) · CSIR-CGCRI, Kolkata</div>
+          </div>
+          <div class="conf-item">
+            <div class="conf-title">Influence of driving voltage pulse time scale on negative capacitance in Pb(Zr<sub>0.4</sub>Ti<sub>0.6</sub>)O<sub>3</sub> ferroelectric capacitor</div>
+            <div class="conf-meta">Poster · 34th AGM of Materials Research Society of India & 5th Indian Materials Conclave (2023) · IIT BHU, Varanasi</div>
+          </div>
+          <div class="conf-item">
+            <div class="conf-title">Correlation among driving voltage time scale, domain switching kinetics and negative capacitance in Pb(Zr<sub>0.4</sub>Ti<sub>0.6</sub>)O<sub>3</sub> ferroelectric capacitor</div>
+            <div class="conf-meta">Poster · Young Scientist Colloquium (2023) · Jadavpur University, Kolkata</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- REFERENCES -->
+    <section id="references" class="section" style="background:var(--surface);">
+      <div class="container">
+        <div class="reveal">
+          <p class="section-label">06 / References</p>
+          <h2 class="section-title">Academic References</h2>
+          <div class="ref-grid">
+            <div class="card ref-card">
+              <div class="ref-avatar">DB</div>
+              <div>
+                <h4>Dr. Dipten Bhattacharya</h4>
+                <p>Chief Scientist, 4M Division<br>CSIR-CGCRI, Kolkata</p>
+                <a href="mailto:dipten.cgcri@gmail.com">dipten.cgcri@gmail.com</a>
+              </div>
+            </div>
+            <div class="card ref-card">
+              <div class="ref-avatar">GS</div>
+              <div>
+                <h4>Dr. Ganesh Sanjeev</h4>
+                <p>Professor, Dept. of Studies in Physics<br>Mangalore University, Karnataka</p>
+                <a href="mailto:drganeshsanjeev@gmail.com">drganeshsanjeev@gmail.com</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact" class="section">
+      <div class="container">
+        <div class="reveal">
+          <p class="section-label">07 / Contact</p>
+          <h2 class="section-title">Get In Touch</h2>
+          <div class="contact-grid">
+            <a class="card contact-card" href="mailto:gangask11@yahoo.com">
+              <div class="contact-icon">✉️</div>
+              <div><h4>Email</h4><p>gangask11@yahoo.com</p></div>
+            </a>
+            <a class="card contact-card" href="mailto:gangaskumar11@gmail.com">
+              <div class="contact-icon">📧</div>
+              <div><h4>Gmail</h4><p>gangaskumar11@gmail.com</p></div>
+            </a>
+            <a class="card contact-card" href="tel:+918921732627">
+              <div class="contact-icon">📞</div>
+              <div><h4>Phone</h4><p>+91 8921732627</p></div>
+            </a>
+            <a class="card contact-card" href="#" target="_blank">
+              <div class="contact-icon">🎓</div>
+              <div><h4>Google Scholar</h4><p>View Publications</p></div>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>© 2026 Ganga S. Kumar · CSIR-CGCRI, Kolkata · <a href="#hero" style="color:var(--accent);text-decoration:none;">Back to top ↑</a></p>
+  </footer>
+
+  <script>
+    /* Theme toggle */
+    const btn = document.getElementById('theme-btn');
+    btn.addEventListener('click', () => {
+      const light = document.documentElement.getAttribute('data-theme') === 'light';
+      document.documentElement.setAttribute('data-theme', light ? '' : 'light');
+      btn.textContent = light ? '🌙' : '☀️';
+    });
+
+    /* Scroll progress */
+    const bar = document.getElementById('progress-bar');
+    window.addEventListener('scroll', () => {
+      bar.style.width = (window.scrollY / (document.documentElement.scrollHeight - innerHeight) * 100) + '%';
+    });
+
+    /* Reveal on scroll */
+    const revealObs = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); }), { threshold: .1 });
+    document.querySelectorAll('.reveal').forEach(el => revealObs.observe(el));
+
+    /* Timeline reveal */
+    const tlObs = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); }), { threshold: .08 });
+    document.querySelectorAll('.tl-item').forEach(el => tlObs.observe(el));
+
+    /* Skill bars */
+    const barObs = new IntersectionObserver(es => {
+      es.forEach(e => {
+        if (!e.isIntersecting) return;
+        e.target.querySelectorAll('.skill-fill').forEach(f => f.style.width = f.dataset.width + '%');
+      });
+    }, { threshold: .2 });
+    document.querySelectorAll('.skill-panel').forEach(p => barObs.observe(p));
+
+    /* Skill tabs */
+    document.querySelectorAll('.skill-tab').forEach(tab => {
+      tab.addEventListener('click', () => {
+        document.querySelectorAll('.skill-tab').forEach(t => t.classList.remove('active'));
+        document.querySelectorAll('.skill-panel').forEach(p => p.classList.remove('active'));
+        tab.classList.add('active');
+        const panel = document.getElementById('panel-' + tab.dataset.panel);
+        panel.classList.add('active');
+        setTimeout(() => panel.querySelectorAll('.skill-fill').forEach(f => f.style.width = f.dataset.width + '%'), 50);
+      });
+    });
+    setTimeout(() => document.querySelectorAll('#panel-instruments .skill-fill').forEach(f => f.style.width = f.dataset.width + '%'), 500);
+
+    /* Counter animation */
+    const cntObs = new IntersectionObserver(es => {
+      es.forEach(e => {
+        if (!e.isIntersecting) return;
+        e.target.querySelectorAll('[data-target]').forEach(el => {
+          const target = +el.dataset.target; let cur = 0;
+          const timer = setInterval(() => {
+            cur = Math.min(cur + target / 40, target);
+            el.textContent = Math.round(cur) + '+';
+            if (cur >= target) clearInterval(timer);
+          }, 30);
+        });
+        cntObs.unobserve(e.target);
+      });
+    }, { threshold: .3 });
+    document.querySelectorAll('.stats').forEach(s => cntObs.observe(s));
+
+    /* Particles */
+    const canvas = document.getElementById('particles');
+    const ctx = canvas.getContext('2d');
+    let W, H, pts = [];
+    function resize() { W = canvas.width = innerWidth; H = canvas.height = innerHeight; }
+    resize(); window.addEventListener('resize', resize);
+
+    class P {
+      constructor() { this.reset(); }
+      reset() {
+        this.x = Math.random()*W; this.y = Math.random()*H;
+        this.r = Math.random()*1.5+.5;
+        this.vx = (Math.random()-.5)*.3; this.vy = (Math.random()-.5)*.3;
+        this.a = Math.random()*.35+.1;
+      }
+      step() { this.x+=this.vx; this.y+=this.vy; if(this.x<0||this.x>W||this.y<0||this.y>H) this.reset(); }
+      draw() { ctx.beginPath(); ctx.arc(this.x,this.y,this.r,0,Math.PI*2); ctx.fillStyle=`rgba(108,142,255,${this.a})`; ctx.fill(); }
+    }
+    for(let i=0;i<70;i++) pts.push(new P());
+
+    (function loop() {
+      ctx.clearRect(0,0,W,H);
+      pts.forEach(p=>{p.step();p.draw();});
+      for(let i=0;i<pts.length;i++) for(let j=i+1;j<pts.length;j++) {
+        const dx=pts[i].x-pts[j].x, dy=pts[i].y-pts[j].y, d=Math.sqrt(dx*dx+dy*dy);
+        if(d<110){ctx.beginPath();ctx.moveTo(pts[i].x,pts[i].y);ctx.lineTo(pts[j].x,pts[j].y);ctx.strokeStyle=`rgba(108,142,255,${.1*(1-d/110)})`;ctx.lineWidth=.6;ctx.stroke();}
+      }
+      requestAnimationFrame(loop);
+    })();
+  </script>
+</body>
+</html>
